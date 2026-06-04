@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "agentflow"
+version = "0.1.0"
+description = "A production-ready multi-agent orchestration framework for Agentic AI"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "AgentFlow Contributors" }]
+requires-python = ">=3.9"
+keywords = ["agentic-ai", "multi-agent", "llm", "orchestration", "ai-agents"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+# Core — zero mandatory dependencies (pure Python stdlib)
+dependencies = []
+
+[project.optional-dependencies]
+openai = ["openai>=1.0"]
+anthropic = ["anthropic>=0.20"]
+faiss = ["faiss-cpu>=1.7"]
+chromadb = ["chromadb>=0.4"]
+redis = ["redis>=5.0"]
+web = ["httpx>=0.27", "beautifulsoup4>=4.12"]
+all = [
+    "openai>=1.0",
+    "anthropic>=0.20",
+    "httpx>=0.27",
+    "beautifulsoup4>=4.12",
+    "redis>=5.0",
+]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "pytest-asyncio>=0.23",
+    "black>=24.0",
+    "ruff>=0.3",
+    "mypy>=1.8",
+]
+
+[project.urls]
+Homepage = "https://github.com/your-org/agentflow"
+Documentation = "https://agentflow.readthedocs.io"
+Repository = "https://github.com/your-org/agentflow"
+"Bug Tracker" = "https://github.com/your-org/agentflow/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agentflow*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"
+
+[tool.black]
+line-length = 100
+target-version = ["py39"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "W", "I"]
+
+[tool.mypy]
+python_version = "3.9"
+ignore_missing_imports = true
